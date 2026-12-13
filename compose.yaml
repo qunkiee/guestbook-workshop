@@ -15,6 +15,7 @@ services:
 
   app:
     image: ghcr.io/qunkiee/guestbook-workshop:${APP_VERSION}
+    platform: linux/amd64
     ports:
       - "8000:8000"
     environment:
