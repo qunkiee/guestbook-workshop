@@ -12,14 +12,13 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-    # ports нет: база снаружи недоступна
 
   app:
-    build: .
+    image: ghcr.io/qunkiee/guestbook-workshop:${APP_VERSION}
     ports:
       - "8000:8000"
     environment:
-      DB_HOST: db            # имя сервиса, а не localhost
+      DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
